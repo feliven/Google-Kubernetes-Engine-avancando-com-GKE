@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp-deployment-v1
+  labels:
+    app: webapp-deployment-v1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: webapp-pod-v1
+  template:
+    metadata:
+      labels:
+        app: webapp-pod-v1
+    spec:
+      containers:
+        - name: webapp-container-v1
+          image: us-central1-docker.pkg.dev/lab-gke-516221/webapp-repo/webapp:v1
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              cpu: 50m
+              memory: 512Mi
