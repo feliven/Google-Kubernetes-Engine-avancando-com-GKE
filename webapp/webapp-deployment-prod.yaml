@@ -1,23 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: webapp-deployment-green
+  name: webapp-deployment-prod
   labels:
     app: webapp-deployment
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: webapp-pod
-      version: green
   template:
     metadata:
       labels:
         app: webapp-pod
-        version: green
     spec:
       containers:
-        - name: webapp-container-v1
+        - name: webapp-container-v2
           image: us-central1-docker.pkg.dev/lab-gke-516221/webapp-repo/webapp:v2
           ports:
             - containerPort: 5000

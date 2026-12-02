@@ -1,24 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: webapp-deployment-blue
+  name: webapp-deployment-canary
   labels:
     app: webapp-deployment
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: webapp-pod
-      version: blue
   template:
     metadata:
       labels:
         app: webapp-pod
-        version: blue
     spec:
       containers:
-        - name: webapp-container-v1
-          image: us-central1-docker.pkg.dev/lab-gke-516221/webapp-repo/webapp:v1
+        - name: webapp-container-v3
+          image: us-central1-docker.pkg.dev/lab-gke-516221/webapp-repo/webapp:v3
           ports:
             - containerPort: 5000
           resources:
