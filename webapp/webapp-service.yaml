@@ -11,6 +11,7 @@ spec:
       port: 80
       targetPort: 5000
   selector:
-    app: webapp-pod-v1
+    app: webapp-pod
+    version: green
   type: LoadBalancer
   loadBalancerIP: ""
